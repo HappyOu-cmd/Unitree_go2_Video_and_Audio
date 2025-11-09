@@ -1,0 +1,11 @@
+torch>=1.12.0
+torchvision>=0.13.0
+opencv-python>=4.5.0
+numpy>=1.21.0
+Pillow>=8.3.0
+pyyaml>=6.0
+tqdm>=4.62.0
+mediapipe>=0.10.0
+onnxruntime>=1.15.0  # Для динамических жестов (ONNX модели)
+scipy>=1.9.0  # Для динамических жестов (OCSORT трекинг)
+

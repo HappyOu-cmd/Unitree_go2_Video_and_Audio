@@ -1,0 +1,100 @@
+# Конфигурация для распознавания жестов HaGRID с ResNet152 и MediaPipe
+
+# Настройки моделей (можно использовать обе параллельно)
+models:
+  use_resnet: true  # Использовать ResNet152 (HaGRID)
+  use_mediapipe: false  # Использовать MediaPipe Gesture Recognizer
+
+model:
+  name: "ResNet152"
+  path: "models/ResNet152.pth"  # Путь к предобученной модели ResNet152 (Full Frame Classifier)
+  num_classes: 33  # 33 класса жестов (без no_gesture для Full Frame Classifier)
+  device: "cuda"  # "cuda" или "cpu"
+  mode: "full_frame"  # Режим работы: full_frame (классификация всего кадра)
+
+# Классы жестов HaGRID (33 класса БЕЗ no_gesture для Full Frame Classifier)
+# ВАЖНО: Порядок должен точно соответствовать порядку в модели!
+# Согласно оригинальному репозиторию HaGRID (configs/ResNet152.yaml)
+classes:
+  - "grabbing"
+  - "grip"
+  - "holy"
+  - "point"
+  - "call"
+  - "three3"
+  - "timeout"
+  - "xsign"
+  - "hand_heart"
+  - "hand_heart2"
+  - "little_finger"
+  - "middle_finger"
+  - "take_picture"
+  - "dislike"
+  - "fist"
+  - "four"
+  - "like"
+  - "mute"
+  - "ok"
+  - "one"
+  - "palm"
+  - "peace"
+  - "peace_inverted"
+  - "rock"
+  - "stop"
+  - "stop_inverted"
+  - "three"
+  - "three2"
+  - "two_up"
+  - "two_up_inverted"
+  - "three_gun"
+  - "thumb_index"
+  - "thumb_index2"
+
+# Настройки инференса
+inference:
+  input_size: 224  # Размер входного изображения (должно быть квадратным)
+  batch_size: 1
+  confidence_threshold: 0.3  # Порог уверенности (снижен для лучшего распознавания)
+  use_tta: false  # Test Time Augmentation (улучшает точность, но медленнее)
+  
+# Нормализация изображений (ВАЖНО: используется нормализация HaGRID, НЕ ImageNet!)
+normalization:
+  mean: [0.54, 0.499, 0.474]  # Mean для HaGRID (НЕ ImageNet!)
+  std: [0.234, 0.235, 0.231]  # Std для HaGRID (НЕ ImageNet!)
+  padding_value: [144, 144, 144]  # Значение для padding (используется в HaGRID)
+
+# Настройки для камеры (если используется)
+camera:
+  source: 0  # 0 для веб-камеры, путь к видео или IP камере
+  width: 640  # Увеличено для лучшего качества распознавания
+  height: 480  # Увеличено для лучшего качества распознавания
+  fps: 30
+  process_every_n_frames: 1  # Обрабатывать каждый кадр (для лучшего качества)
+  
+# Настройки улучшения качества распознавания
+# ВАЖНО: Для Full Frame Classifier НЕ рекомендуется включать улучшения!
+# Модель обучалась на оригинальных изображениях, дополнительные обработки могут ухудшить результаты
+preprocessing:
+  enhance_contrast: false  # Улучшение контраста (ОТКЛЮЧЕНО для точности)
+  enhance_brightness: false  # Автоматическая коррекция яркости (ОТКЛЮЧЕНО для точности)
+  crop_center: false  # Обрезка центра кадра (НЕ использовать для Full Frame!)
+  crop_ratio: 0.7  # Коэффициент обрезки (если crop_center включено)
+  gaussian_blur: false  # Легкое размытие (НЕ рекомендуется)
+
+# Настройки MediaPipe Gesture Recognizer
+mediapipe:
+  confidence_threshold: 0.5  # Порог уверенности для MediaPipe
+  num_hands: 2  # Количество рук для детекции (1 или 2)
+  min_hand_detection_confidence: 0.5  # Минимальная уверенность детекции руки
+  min_hand_presence_confidence: 0.5  # Минимальная уверенность наличия руки
+  min_tracking_confidence: 0.5  # Минимальная уверенность трекинга
+  model_path: null  # Путь к кастомной модели (null = использовать встроенную)
+
+# Настройки для динамических жестов (ai-forever/dynamic_gestures)
+dynamic_gestures:
+  enabled: false  # Включить распознавание динамических жестов
+  frame_buffer_size: 30  # Количество кадров для анализа динамических жестов
+  detector_path: "models/hand_detector.onnx"  # Путь к модели детектора рук
+  classifier_path: "models/crops_classifier.onnx"  # Путь к модели классификатора жестов
+  debug_mode: false  # Режим отладки (показывает bounding boxes и треки)
+

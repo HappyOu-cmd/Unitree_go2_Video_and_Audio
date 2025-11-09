@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Models (большие файлы)
+models/*.pth
+models/*.pt
+models/*.ckpt
+
+# Dataset
+dataset/
+data/
+
+# Outputs
+output/
+results/
+screenshots/
+*.jpg
+*.png
+!test_images/*.jpg
+!test_images/*.png
+
+# Logs
+logs/
+*.log
+
+# Config with sensitive data
+config_local.yaml
+
+# OS
+.DS_Store
+Thumbs.db
+
+
